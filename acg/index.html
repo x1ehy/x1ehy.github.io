@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d102a">
-  <title>ACG 手账 · x1ehy</title>
-  <meta name="description" content="四部动画，一款自己做的游戏。">
+  <title>百番计划 · ACG · x1ehy</title>
+  <meta name="description" content="Yanamixx 的百番计划。看过、在看、想看，还有特别喜欢的神作。">
   <link rel="icon" href="../assets/rabbit.png" type="image/png">
 
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/journal.css">
+  <link rel="stylesheet" href="../assets/anime.css">
   <link rel="prev" href="../study/index.html">
   <link rel="next" href="../photo/index.html">
   <script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
@@ -36,32 +37,78 @@
     </div>
   </header>
   <main id="main">
-    <div class="subhero"><img class="sub-art" src="../assets/scenes/duet.webp" alt=""><div class="frame"><h1>ACG 手账</h1><p>四部动画，一款自己做的游戏。</p></div></div>
-    <div class="frame content">
-      <section><div class="section-intro"><h2>追番进度</h2><a class="inline" href="tier/index.html">从夯到拉 <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
-      <p>点进度条记录看到哪里。进度只保存在这个浏览器里。</p>
-      <ul class="wall" data-ui>
-        <li class="entry" data-reveal>
-          <img src="../assets/scenes/stage.webp" alt="超时空辉夜姬！海报">
-          <div class="entry-meta"><span class="entry-title">超时空辉夜姬！</span><span class="ring"><b>0%</b></span></div>
-          <span class="bar"><span class="bar-fill"></span></span>
-        </li>
-        <li class="entry" data-reveal>
-          <img src="../assets/scenes/makeine.webp" alt="败犬女主太多了！海报">
-          <div class="entry-meta"><span class="entry-title">败犬女主太多了！</span><span class="ring"><b>0%</b></span></div>
-          <span class="bar"><span class="bar-fill"></span></span>
-        </li>
-        <li class="entry" data-reveal>
-          <img src="../assets/scenes/violet.webp" alt="紫罗兰永恒花园海报">
-          <div class="entry-meta"><span class="entry-title">紫罗兰永恒花园</span><span class="ring"><b>0%</b></span></div>
-          <span class="bar"><span class="bar-fill"></span></span>
-        </li>
-        <li class="entry" data-reveal>
-          <img src="../assets/scenes/franxx.webp" alt="DARLING in the FRANXX海报">
-          <div class="entry-meta"><span class="entry-title">DARLING in the FRANXX</span><span class="ring"><b>0%</b></span></div>
-          <span class="bar"><span class="bar-fill"></span></span>
-        </li>
-      </ul></section>
+    <section class="subhero anime-hero" aria-labelledby="shelf-title">
+      <img class="sub-art" src="../assets/scenes/night.webp" alt="">
+      <div class="frame">
+        <h1 id="shelf-title" aria-label="百番星计划">百番<svg viewBox="0 0 70 72" aria-hidden="true"><path fill="currentColor" d="M35 3q3-2 5 3l8 17 18 3q5 1 2 6L54 46l3 19q0 5-5 3L35 59l-17 9q-5 2-5-3l3-19L2 32q-3-5 2-6l19-3 8-17q2-4 4-3Z"/><path d="M15 31l12-2 5-11" fill="none" stroke="#fff7d6" stroke-linecap="round" stroke-width="4"/></svg>计划</h1>
+        <div class="hero-line"><p id="summary">Yanamixx 的番单</p><button id="pick" type="button"><span data-icon="shuffle"></span>今晚看什么</button></div>
+      </div>
+    </section>
+    <div class="frame shelf">
+      <div class="tools" data-ui>
+        <label class="lookup"><span data-icon="search"></span><input type="search" id="filter" placeholder="搜番名" aria-label="搜索全部番剧" autocomplete="off"></label>
+        <button id="add" class="solid" type="button"><span data-icon="plus"></span>添加番剧</button>
+        <button id="manage" class="square" aria-label="管理番单" title="管理番单" type="button"><span data-icon="settings"></span></button>
+      </div>
+      <div class="tab-line" data-ui>
+        <div class="tabs" role="tablist" aria-label="番剧分类">
+          <button role="tab" id="watched" aria-controls="results">看过 <b>0</b></button>
+          <button role="tab" id="watching" aria-controls="results" aria-selected="true">在看 <b>0</b></button>
+          <button role="tab" id="plan" aria-controls="results">想看 <b>0</b></button>
+          <button role="tab" id="star" aria-controls="results">神作 <b>0</b></button>
+        </div>
+        <button id="layout" class="square" type="button" aria-label="切换为海报墙" title="切换为海报墙"></button>
+      </div>
+      <p id="notice" hidden></p>
+      <section id="results" role="tabpanel" aria-labelledby="watching" tabindex="0">
+        <p id="feedback" role="status">正在打开番单…</p>
+        <ul id="shelf-list" data-ui></ul>
+        <div id="empty-list" hidden><span data-icon="star"></span><h2></h2><p></p><button type="button" class="solid"></button></div>
+      </section>
+      <div class="under-list"><p id="local-hint">修改仅保存在当前浏览器。</p><button type="button" class="text-btn" id="backup">备份与发布 <span data-icon="arrow"></span></button></div>
+      <noscript>番单需启用 JavaScript 才能浏览。</noscript>
+    </div>
+    <dialog id="editor" class="sheet" aria-labelledby="editor-title">
+      <button class="square close" type="button" aria-label="关闭" data-icon="close"></button>
+      <h2 id="editor-title">添加番剧</h2>
+      <form id="edit-form">
+        <div class="finder">
+          <label for="title-field">番名</label>
+          <div class="title-row"><input id="title-field" maxlength="140" required placeholder="输入番名，也可以手动添加" autocomplete="off"><button type="button" id="lookup-btn">搜封面</button></div>
+          <div id="lookup-msg" role="status"></div>
+          <div id="candidates"></div>
+        </div>
+        <div class="selection" hidden>
+          <div class="poster"></div>
+          <div><h3></h3><p class="original"></p><p class="meta"></p><a class="text-btn" target="_blank" rel="noopener noreferrer">在 Bangumi 查看 <span data-icon="external"></span></a><button type="button" id="replace" class="text-btn">修改番名或封面</button></div>
+        </div>
+        <fieldset class="states"><legend>观看状态</legend>
+          <label><input type="radio" name="status" value="watched"><span>看过</span></label>
+          <label><input type="radio" name="status" value="watching"><span>在看</span></label>
+          <label><input type="radio" name="status" value="plan" checked><span>想看</span></label>
+        </fieldset>
+        <label class="also-star"><input type="checkbox" id="favorite">同时收进「神作」</label>
+        <small>保存在当前浏览器，可从「管理番单」备份或发布。</small>
+        <p id="form-error" role="alert"></p>
+        <div class="sheet-actions"><button type="button" class="text-btn remove" id="remove">从番单移除</button><button class="solid" id="save" type="submit">加入番单</button></div>
+      </form>
+    </dialog>
+    <dialog id="storage" class="sheet" aria-labelledby="manage-title">
+      <button class="square close" type="button" aria-label="关闭" data-icon="close"></button>
+      <h2 id="manage-title">管理番单</h2>
+      <p id="stats"></p>
+      <h3>备份与恢复</h3>
+      <p>修改只在这个浏览器生效。换设备时，可以导出番单后在新设备导入。</p>
+      <div class="manage-actions"><button class="solid" id="export">导出番单</button><button class="secondary" id="import">导入番单</button><input type="file" accept=".json,application/json" id="file" hidden></div>
+      <div id="import-check" hidden><p></p><button class="text-btn" id="confirm-import">确认替换本机番单</button></div>
+      <h3>更新公开番单</h3>
+      <p>仅仓库维护者可发布。复制全部番单，打开 GitHub 编辑页，全选替换原内容并提交。部署完成后，访客就能看到更新。</p>
+      <div class="manage-actions"><button class="secondary" id="copy">复制番单</button><a class="text-btn" href="https://github.com/x1ehy/x1ehy.github.io/edit/main/acg/library.json" target="_blank" rel="noopener noreferrer">去 GitHub 编辑 <span data-icon="external"></span></a></div>
+      <p id="manage-info" role="status"></p>
+      <button id="restore" class="text-btn remove">恢复到网站公开版</button>
+    </dialog>
+    <div class="snack" hidden><span role="status"></span><button type="button">撤销</button></div>
+    <div class="frame">
       <a class="feature" href="https://x1ehy.github.io/mj-game/" data-reveal><img alt="青瓦郡的雁回渡" src="../assets/scenes/ferry.webp" loading="lazy"><div><h2>扎啤修仙传</h2><p>到雁回渡坐船，去北岸翻一桩旧案。</p><span class="inline">在线试玩 <svg class="icon i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div></a>
     </div>
     <nav class="subnav frame" aria-label="相邻板块"><a href="../study/index.html">← 课程</a><a href="../photo/index.html">摄影 →</a></nav>
@@ -75,6 +122,7 @@
   </footer>
   <button class="to-top" type="button" aria-label="回到顶部"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
   <script src="../assets/site.js"></script>
+  <script src="../assets/anime.js"></script>
 
 </body>
 </html>
