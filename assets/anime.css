@@ -61,6 +61,30 @@ button.poster:hover img{transform:scale(1.05)}
 .grid .star-btn{border-radius:50%;background:#10132ddc;color:#fdf6fa;margin:0}
 .grid .star-btn[aria-pressed=true]{color:#ffdc84}
 .grid .quick,.grid .more-btn{display:none}
+.note-link{display:flex;align-items:center;gap:7px;min-height:38px;margin:4px 0 0;max-width:100%;color:var(--accent);font-size:15px;font-weight:550;text-align:left}
+.note-link .icon{width:16px;height:16px}
+.note-link:hover{color:var(--highlight)}
+.note-link.written{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 7px;width:100%}
+.note-preview{grid-column:1/-1;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere;color:var(--fg);font-size:14px;font-weight:400}
+.has-note .native-name{display:none}
+.note-link+.buttons{padding-top:4px}
+.grid .note-link{margin-top:0;min-height:36px;font-size:14px}
+.grid .note-link.written{margin-top:6px}
+.note-show,.note-caption{display:flex;align-items:center;gap:15px}
+.note-show>.poster{width:62px;flex:none;border-radius:7px}
+.note-show h3{margin:0;font-size:20px;overflow-wrap:anywhere}
+.note-show .meta{margin:5px 0 0}
+.note-caption{justify-content:space-between;margin:22px 0 8px;font-size:16px;font-weight:600}
+#note-count{color:var(--muted);font-size:14px;font-weight:400;font-variant-numeric:tabular-nums}
+#note-text{display:block;width:100%;background:var(--bg);color:var(--fg);border:0;border-radius:14px;padding:14px 16px;font:400 16px/1.7 var(--face);resize:vertical;min-height:120px;max-height:50dvh}
+#note-text::placeholder{color:var(--muted)}
+#note-text:focus{outline:2px solid var(--accent);outline-offset:2px}
+#note-hint{font-size:13px;margin-top:12px}
+#note-error{color:var(--highlight)}
+#save-note{margin-left:auto;min-width:94px}
+#save-note:disabled{background:var(--panel);color:var(--muted);cursor:default}
+#impression .sheet-actions{margin-top:14px}
+#impression{max-height:94dvh}
 #empty-list{padding:54px 18px;text-align:center}
 #empty-list .icon{width:46px;height:46px;color:var(--gold)}
 #empty-list h2{font-size:23px;margin:14px 0}
@@ -126,6 +150,15 @@ html:has(.sheet[open]){overflow:hidden}
   .show-data{padding:19px 22px}
 }
 @media(max-width:640px){
+  .note-link{min-height:36px;margin-top:0;font-size:14px}
+  .note-link.written{margin:6px 0 3px}
+  .note-shortcut{display:none}
+  .note-link+.buttons{padding-top:0}
+  #note-text{height:clamp(120px,24dvh,220px)}
+  .note-show h3{font-size:18px}
+  .note-show>.poster{width:48px}
+  .note-caption{margin-top:14px}
+  .lookup input::placeholder{font-size:14px}
   .anime-hero{min-height:227px;padding:90px 0 15px}
   .anime-hero h1{font-size:40px}
   .anime-hero .sub-art{object-position:56% 38%}
@@ -167,6 +200,7 @@ html:has(.sheet[open]){overflow:hidden}
   .quick{font-size:13px;padding-inline:11px}
 }
 @media(max-width:355px){
+  .lookup input::placeholder{font-size:13px}
   .tabs b{padding:0 4px}
   .tabs button{font-size:14px}
   .show-data{padding-left:10px;padding-right:8px}

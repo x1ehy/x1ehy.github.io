@@ -116,35 +116,6 @@
     });
   }
 
-  /* ---- 杂谈：长文展开 / 收起 ---- */
-  (function () {
-    var bodies = Array.prototype.slice.call(
-      document.querySelectorAll(".entry-body")
-    );
-
-    bodies.forEach(function (body) {
-      var entry = body.closest(".entry");
-      var btn = entry && entry.querySelector(".more");
-      if (!btn) {
-        return;
-      }
-      body.classList.add("is-clamped");
-      /* 正文没超两行就不显示按钮，免得点了没反应 */
-      if (body.scrollHeight <= body.clientHeight + 1) {
-        body.classList.remove("is-clamped");
-        btn.style.display = "none";
-        return;
-      }
-      btn.setAttribute("aria-expanded", "false");
-      btn.textContent = "展开";
-      btn.addEventListener("click", function () {
-        var clamped = body.classList.toggle("is-clamped");
-        btn.textContent = clamped ? "展开" : "收起";
-        btn.setAttribute("aria-expanded", clamped ? "false" : "true");
-      });
-    });
-  })();
-
   /* ---- 摄影：点击放大，左右键翻图 ---- */
   (function () {
     var gallery = document.querySelector(".gallery");

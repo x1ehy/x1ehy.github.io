@@ -10,7 +10,7 @@
 
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/journal.css">
-  <link rel="stylesheet" href="../assets/anime.css">
+  <link rel="stylesheet" href="../assets/anime.css?v=notes1">
   <link rel="prev" href="../study/index.html">
   <link rel="next" href="../photo/index.html">
   <script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
@@ -46,7 +46,7 @@
     </section>
     <div class="frame shelf">
       <div class="tools" data-ui>
-        <label class="lookup"><span data-icon="search"></span><input type="search" id="filter" placeholder="搜番名" aria-label="搜索全部番剧" autocomplete="off"></label>
+        <label class="lookup"><span data-icon="search"></span><input type="search" id="filter" placeholder="搜番名或短评" aria-label="搜索全部番剧和短评" autocomplete="off"></label>
         <button id="add" class="solid" type="button"><span data-icon="plus"></span>添加番剧</button>
         <button id="manage" class="square" aria-label="管理番单" title="管理番单" type="button"><span data-icon="settings"></span></button>
       </div>
@@ -93,16 +93,35 @@
         <div class="sheet-actions"><button type="button" class="text-btn remove" id="remove">从番单移除</button><button class="solid" id="save" type="submit">加入番单</button></div>
       </form>
     </dialog>
+    <dialog id="impression" class="sheet" aria-labelledby="note-heading" aria-describedby="note-title">
+      <button class="square close" type="button" aria-label="关闭 comment" data-icon="close"></button>
+      <h2 id="note-heading">comment</h2>
+      <div class="note-show">
+        <div class="poster"></div>
+        <div><h3 id="note-title"></h3><p class="meta"></p></div>
+      </div>
+      <form id="note-form">
+        <label for="note-text" class="note-caption">我的短评 <span id="note-count"></span></label>
+        <textarea id="note-text" rows="6" placeholder="哪一幕让你一直记到现在？" aria-describedby="note-hint"></textarea>
+        <small id="note-hint">仅保存在当前浏览器。<span class="note-shortcut">按 Ctrl / ⌘ + Enter 保存。</span></small>
+        <p id="note-error" role="alert"></p>
+        <div class="sheet-actions">
+          <button class="text-btn remove" type="button" id="clear-note">删除</button>
+          <button class="solid" type="submit" id="save-note">保存</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="storage" class="sheet" aria-labelledby="manage-title">
       <button class="square close" type="button" aria-label="关闭" data-icon="close"></button>
       <h2 id="manage-title">管理番单</h2>
       <p id="stats"></p>
       <h3>备份与恢复</h3>
-      <p>修改只在这个浏览器生效。换设备时，可以导出番单后在新设备导入。</p>
+      <p>导出的文件包含全部已保存的短评。换设备时，可在新设备导入这份备份。</p>
       <div class="manage-actions"><button class="solid" id="export">导出番单</button><button class="secondary" id="import">导入番单</button><input type="file" accept=".json,application/json" id="file" hidden></div>
       <div id="import-check" hidden><p></p><button class="text-btn" id="confirm-import">确认替换本机番单</button></div>
       <h3>更新公开番单</h3>
-      <p>仅仓库维护者可发布。复制全部番单，打开 GitHub 编辑页，全选替换原内容并提交。部署完成后，访客就能看到更新。</p>
+      <p>仅仓库维护者可发布。复制番单后，打开 GitHub 编辑页，全选替换原内容并提交。默认保留已公开的短评。</p>
+      <label class="also-star"><input type="checkbox" id="include-notes">一并复制本机短评，提交后所有人可见</label>
       <div class="manage-actions"><button class="secondary" id="copy">复制番单</button><a class="text-btn" href="https://github.com/x1ehy/x1ehy.github.io/edit/main/acg/library.json" target="_blank" rel="noopener noreferrer">去 GitHub 编辑 <span data-icon="external"></span></a></div>
       <p id="manage-info" role="status"></p>
       <button id="restore" class="text-btn remove">恢复到网站公开版</button>
@@ -122,7 +141,7 @@
   </footer>
   <button class="to-top" type="button" aria-label="回到顶部"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
   <script src="../assets/site.js"></script>
-  <script src="../assets/anime.js"></script>
+  <script src="../assets/anime.js?v=notes1"></script>
 
 </body>
 </html>
