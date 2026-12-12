@@ -12,6 +12,12 @@
 .inline:hover{color:var(--highlight)}
 .inline:hover .icon:last-child,.sources a:hover .icon{transform:translate(3px,-2px)}
 .subnav{padding-top:30px}
+.empty-section{display:flex;flex-direction:column;min-height:100svh}
+.empty-section .site-header{position:relative;background:var(--night)}
+.empty-section main{display:flex;flex:1;flex-direction:column}
+.empty-section h1{margin-block:clamp(50px,8vh,100px) 140px;font-size:var(--title)}
+.empty-section .subnav{margin-top:auto}
+.empty-section .site-footer::before{content:none}
 .find-course{margin-top:38px;gap:20px}
 .search{display:flex;align-items:center;gap:10px;color:var(--muted);border-bottom:2px solid currentColor;flex:1;max-width:28em;min-width:min(18em,100%)}
 .search:focus-within{color:var(--accent)}
