@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d102a">
+  <title>Yanamixx 的月读书房 · x1ehy</title>
+  <meta name="description" content="Yanamixx 的个人空间。大学课程档案、网页游戏《扎啤修仙传》、ACG 手账和光影收藏。">
+  <link rel="icon" href="assets/rabbit.png" type="image/png">
+  <link rel="preload" href="assets/fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/home.css">
+
+  <script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#boards">跳过书桌</a>
+  <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+
+  <main id="main">
+
+    <section class="stage" aria-label="月读书房">
+      <div class="room">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcset="assets/scenes/desk-phone.webp">
+          <img src="assets/scenes/desk-wide.webp" width="1672" height="941" alt="屏幕里是烟花下的八千代，增高架上站着阿米娅。书桌上摆着相机、笔记本和掌机。" fetchpriority="high">
+        </picture>
+        <div class="lamp-shadow" aria-hidden="true"></div>
+        <div class="wallpaper" aria-hidden="true"></div>
+        <nav class="objects" aria-label="桌面入口">
+          <a class="spot notebook" href="study/index.html" aria-label="笔记本 · 课程档案"><span>课程档案</span></a>
+          <a class="spot console" aria-label="打开网页游戏《扎啤修仙传》" href="https://x1ehy.github.io/mj-game/"><span>扎啤修仙传 <svg class="icon i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+          <a class="spot camera" href="photo/index.html" aria-label="相机 · 摄影"><span>摄影</span><i aria-hidden="true"></i></a>
+          <a class="spot screen" href="acg/index.html" aria-label="显示器 · ACG 手账"><span>ACG 手账</span></a>
+          <a class="spot side" href="essay/index.html" aria-label="键盘 · 杂谈"><span>杂谈</span></a>
+          <button type="button" class="spot bunny" aria-label="阿米娅 · 关于我" aria-haspopup="dialog"><span>关于我</span></button>
+          <button type="button" class="spot lamp" aria-label="屏幕挂灯" aria-pressed="true">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v9M6.5 5.9a9 9 0 1 0 11 0"/></svg>
+            <span>关灯</span>
+          </button>
+          <button type="button" class="spot pc" aria-pressed="false" aria-label="切换显示器壁纸"><span>换壁纸</span></button>
+        </nav>
+      </div>
+      <time class="desk-time"><span></span><small></small></time>
+      <div class="scene-top">
+        <h1><a href="#about">Yanamixx<svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M14 0Q14 15 0 17Q14 18 14 34Q16 18 29 17Q16 15 14 0M29 0Q29 6 23 7Q29 8 29 14Q30 8 36 7Q30 6 29 0"/></svg></a></h1>
+        <div class="room-tools">
+          <button class="clean" type="button" aria-label="隐藏标记" title="隐藏标记" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="slash" d="M3 3l18 18"/></svg>
+          </button>
+          <button class="directory" type="button" aria-haspopup="dialog">目录 <svg class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#boards" aria-label="向下浏览全部板块"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <dialog class="drawer" id="directory" aria-labelledby="directory-name">
+        <form method="dialog"><button aria-label="关闭目录"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+        <h2 id="directory-name">书房目录</h2>
+        <nav aria-label="站点目录"><a href="study/index.html">课程档案<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://x1ehy.github.io/mj-game/">扎啤修仙传<svg class="icon i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="acg/index.html">ACG 手账<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="photo/index.html">摄影与光影<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="essay/index.html">杂谈<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="links/index.html">友链与图源<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="#about">关于与联系<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav>
+      </dialog>
+      <dialog id="host" aria-labelledby="host-title">
+        <form method="dialog"><button aria-label="关闭介绍"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+        <img src="assets/rabbit.png" alt="" width="68" height="68">
+        <h2 id="host-title">Ciallo～</h2>
+        <p>我是 Yanamixx，在 GitHub 上叫 x1ehy。上课画波形，下课做游戏，偶尔给喜欢的动画排个名。</p>
+        <div class="outbound"><a href="https://github.com/x1ehy"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.8 5.9 18.5.7 12 .7Z"/></svg> GitHub</a><a href="https://github.com/x1ehy/x1ehy.github.io/issues/new"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> 公开留言</a></div>
+      </dialog>
+    </section>
+
+    <section class="destinations frame" id="boards">
+      <h2 data-reveal>课本与游戏</h2>
+      <div class="worlds">
+        <a class="world" href="study/index.html" data-reveal><img src="assets/scenes/notebook.webp" alt="窗边摊开画着波形和电路的笔记本" loading="lazy" width="1180" height="787"><div><h3>课程档案 <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>大一到大二，按学期翻阅 30 门课。</p></div></a>
+        <a class="world" href="https://x1ehy.github.io/mj-game/" data-reveal><img src="assets/scenes/map.webp" alt="扎啤修仙传的青瓦郡山河图" loading="lazy" width="1200" height="800"><div><h3>扎啤修仙传 <svg class="icon i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3><p>去青瓦郡查田契、学炼丹，坐船过雁回渡。</p></div></a>
+      </div>
+    </section>
+
+    <section class="after frame" aria-labelledby="after-title">
+      <div class="projector">
+        <h2 id="after-title" data-reveal>课后放映室</h2>
+        <div class="film" data-reveal>
+          <img src="assets/scenes/duet.webp" loading="lazy" alt="" class="current">
+          <img src="assets/scenes/festival.webp" loading="lazy" alt="">
+          <img src="assets/scenes/rehearsal.webp" loading="lazy" alt="">
+          <img src="assets/scenes/night.webp" loading="lazy" alt="">
+        </div>
+      </div>
+      <div class="queue">
+        <a data-frame="0" href="acg/index.html" data-reveal><h3>ACG 手账</h3><p>记下追番进度，给喜欢的作品排个名。</p><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a data-frame="1" href="photo/index.html" data-reveal><h3>摄影与光影</h3><p>月读的夜景、舞台和烟火。</p><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a data-frame="2" href="essay/index.html" data-reveal><h3>杂谈</h3><p>从一场雨，聊到一段傅里叶级数。</p><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a data-frame="3" href="links/index.html" data-reveal><h3>友链</h3><p>作品官网、图源和联系地址。</p><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="frame footer-main">
+      <div id="about"><a class="signature" href="#main">Yanamixx</a><p>我在 GitHub 上叫 x1ehy。</p></div>
+      <div class="outbound"><a href="https://github.com/x1ehy/x1ehy.github.io/issues/new"><svg class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> 公开留言</a><a href="https://github.com/x1ehy"><svg class="icon i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7C5.6.7.5 5.9.5 12.3c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6a11.5 11.5 0 0 0 7.9-10.9C23.8 5.9 18.5.7 12 .7Z"/></svg> GitHub</a><a href="links/index.html#credits">图源与声明</a></div>
+    </div>
+    <div class="frame colophon"><span>© 2026 x1ehy</span><span>《超时空辉夜姬！》非官方主题个人站</span></div>
+  </footer>
+  <button class="to-top" type="button" aria-label="回到顶部"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+  <script src="assets/site.js"></script>
+  <script src="assets/stage.js"></script>
+</body>
+</html>
