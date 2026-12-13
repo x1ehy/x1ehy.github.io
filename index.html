@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/rabbit.png" type="image/png">
   <link rel="preload" href="assets/fonts/brush.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=room2">
 
   <script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
 </head>
@@ -25,8 +25,19 @@
           <source media="(max-aspect-ratio: 1/1)" srcset="assets/scenes/desk-phone.webp">
           <img src="assets/scenes/desk-wide.webp" width="1672" height="941" alt="屏幕里是烟花下的八千代，增高架上站着阿米娅。书桌上摆着相机、笔记本和掌机。" fetchpriority="high">
         </picture>
+        <div class="ambience" aria-hidden="true">
+          <i class="tower-light"></i>
+          <i class="wall-light"></i>
+          <i class="key-light"></i>
+          <i class="bar-light"></i>
+        </div>
         <div class="lamp-shadow" aria-hidden="true"></div>
+        <canvas class="eyelids" width="552" height="246" aria-hidden="true"></canvas>
         <div class="wallpaper" aria-hidden="true"></div>
+        <div class="monitor-fx" aria-hidden="true">
+          <canvas class="fireworks" width="360" height="360"></canvas>
+          <i class="glimmer"></i>
+        </div>
         <nav class="objects" aria-label="桌面入口">
           <a class="spot notebook" href="study/index.html" aria-label="笔记本 · 课程档案"><span>课程档案</span></a>
           <a class="spot console" aria-label="打开网页游戏《扎啤修仙传》" href="https://x1ehy.github.io/mj-game/"><span>扎啤修仙传 <svg class="icon i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
@@ -45,6 +56,9 @@
       <div class="scene-top">
         <h1><a href="#about">Yanamixx<svg aria-hidden="true" viewBox="0 0 36 36" fill="currentColor"><path d="M14 0Q14 15 0 17Q14 18 14 34Q16 18 29 17Q16 15 14 0M29 0Q29 6 23 7Q29 8 29 14Q30 8 36 7Q30 6 29 0"/></svg></a></h1>
         <div class="room-tools">
+          <button class="motion" type="button" aria-label="暂停桌面动效" title="暂停桌面动效" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14"/><path class="play" d="M6 4.5v15L19 12Z"/></svg>
+          </button>
           <button class="clean" type="button" aria-label="隐藏标记" title="隐藏标记" aria-pressed="false">
             <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="slash" d="M3 3l18 18"/></svg>
           </button>
@@ -98,6 +112,6 @@
   </footer>
   <button class="to-top" type="button" aria-label="回到顶部"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
   <script src="assets/site.js"></script>
-  <script src="assets/stage.js"></script>
+  <script src="assets/stage.js?v=room2"></script>
 </body>
 </html>
